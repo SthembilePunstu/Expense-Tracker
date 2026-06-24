@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Expense Tracker</h1>
+
+        <div class="balance-card">
+            <p>Total Balance</p>
+            <h2 id="balance">R0.00</h2>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card income">
+                <p>Income</p>
+                <h3 id="total-income">R0.00</h3>
+            </div>
+             <div class="summary-card expense">
+                <p>Expenses</p>
+                <h3 id="total-expense">R0.00</h3>
+            </div>
+        </div>
+
+<!-- NEW — Budget Goal Section -->
+<div class="budget-section">
+  <h3>Monthly Budget</h3>
+
+  <!-- Input to set your budget limit -->
+  <div class="budget-input-row">
+    <input type="number" id="budget-input" placeholder="Set monthly budget (e.g. 2000)" />
+    <button id="budget-btn">Set</button>
+  </div>
+
+  <!-- Progress bar that fills up as you spend -->
+  <div class="budget-bar-wrapper">
+    <div class="budget-bar" id="budget-bar"></div>
+  </div>
+
+  <!-- Text showing how much you've used -->
+  <p class="budget-label" id="budget-label">No budget set</p>
+</div>
+
+
+
+        <!-- Add Transaction Form -->
+<div class="form-section">
+  <h3>Add Transaction</h3>
+
+  <!-- Description input — what did you spend on -->
+  <input type="text" id="description" placeholder="Description (e.g. Groceries)" />
+
+  <!-- Amount input -->
+  <input type="number" id="amount" placeholder="Amount (e.g. 500)" />
+
+  <!-- Income or Expense toggle -->
+  <select id="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+
+  <!-- NEW — Category dropdown -->
+  <select id="category">
+    <option value="general">General</option>
+    <option value="food">Food</option>
+    <option value="transport">Transport</option>
+    <option value="airtime">Airtime & Data</option>
+    <option value="fees">Fees & Books</option>
+    <option value="entertainment">Entertainment</option>
+    <option value="salary">Salary / Allowance</option>
+    <option value="bursary">Bursary / Loan</option>
+  </select>
+
+  <!-- NEW — Date picker -->
+  <input type="date" id="date" />
+
+  <button id="add-btn">Add Transaction</button>
+
+</div>
+
+<!-- NEW — Filter Bar -->
+<div class="filter-section">
+  <h3>Filter</h3>
+  <div class="filter-row">
+
+    <!-- Filter by category -->
+    <select id="filter-category">
+      <option value="all">All Categories</option>
+      <option value="general">📦 General</option>
+      <option value="food">🍔 Food</option>
+      <option value="transport">🚌 Transport</option>
+      <option value="airtime">📱 Airtime & Data</option>
+      <option value="fees">🎓 Fees & Books</option>
+      <option value="entertainment">🎮 Entertainment</option>
+      <option value="salary">💼 Salary / Allowance</option>
+      <option value="bursary">🏦 Bursary / Loan</option>
+    </select>
+
+    <!-- Filter by type -->
+    <select id="filter-type">
+      <option value="all">All Types</option>
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+
+  </div>
+</div> 
+
+        <div class="history-section">
+            <h3>Transaction History</h3>
+            <ul id="transaction-list"></ul>
+        </div>
+
+        <div class="chart-session">
+            <h3>Spending Overview</h3>
+            <canvas id="myChart"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>
