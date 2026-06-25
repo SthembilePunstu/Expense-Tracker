@@ -8,7 +8,11 @@
 </head>
 <body>
     <div class="container">
-        <h1>Expense Tracker</h1>
+      <!-- Header -->
+<div class="header-row">
+  <h1>Expense Tracker</h1>
+  <button id="theme-btn" title="Toggle light/dark mode">🌙</button>
+</div>
 
         <div class="balance-card">
             <p>Total Balance</p>
@@ -45,7 +49,50 @@
   <p class="budget-label" id="budget-label">No budget set</p>
 </div>
 
+<!-- SAVINGS GOAL SECTION -->
+<div class="savings-section">
+  <h3>Savings Goal</h3>
 
+  <!-- Input row for goal name and target amount -->
+  <div class="savings-input-group">
+
+    <!-- What are you saving for -->
+    <input type="text" id="goal-name" placeholder="What are you saving for? (e.g. Textbooks)" />
+
+    <!-- How much do you need -->
+    <input type="number" id="goal-target" placeholder="Target amount (e.g. 1000)" />
+
+    <!-- Set the goal -->
+    <button id="goal-btn">Set Goal</button>
+  </div>
+
+  <!-- Shows after goal is set -->
+  <div class="goal-display" id="goal-display">
+
+    <!-- Goal name and target -->
+    <div class="goal-header">
+      <span id="goal-title">-</span>
+      <span id="goal-target-label">R0.00</span>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="budget-bar-wrapper">
+      <div class="budget-bar" id="goal-bar"></div>
+    </div>
+
+    <!-- Progress label -->
+    <p class="budget-label" id="goal-label">Set a goal to start tracking</p>
+
+    <!-- How much to save manually -->
+    <div class="savings-input-group" style="margin-top: 0.8rem">
+      <input type="number" id="save-amount" placeholder="Add savings (e.g. 200)" />
+      <button id="save-btn">Add Savings</button>
+    </div>
+
+    <!-- Clear goal button -->
+    <button id="clear-goal-btn" class="clear-btn">Clear Goal</button>
+  </div>
+</div>
 
         <!-- Add Transaction Form -->
 <div class="form-section">
@@ -82,6 +129,37 @@
 
 </div>
 
+<!-- MONTHLY VIEW SECTION -->
+<div class="monthly-section">
+
+  <!-- Navigation row — arrow left, month name, arrow right -->
+  <div class="month-nav">
+    <button id="prev-month-btn">&#8592;</button>
+    <span id="current-month-label">June 2026</span>
+    <button id="next-month-btn">&#8594;</button>
+  </div>
+
+  <!-- Summary cards for the selected month only -->
+  <div class="monthly-stats">
+
+    <div class="monthly-stat-card">
+      <p>Month Income</p>
+      <h3 id="month-income">R0.00</h3>
+    </div>
+
+    <div class="monthly-stat-card">
+      <p>Month Expenses</p>
+      <h3 id="month-expense">R0.00</h3>
+    </div>
+
+    <div class="monthly-stat-card">
+      <p>Month Balance</p>
+      <h3 id="month-balance">R0.00</h3>
+    </div>
+
+  </div>
+</div>
+
 <!-- NEW — Filter Bar -->
 <div class="filter-section">
   <h3>Filter</h3>
@@ -110,11 +188,32 @@
   </div>
 </div> 
 
-        <div class="history-section">
-            <h3>Transaction History</h3>
-            <ul id="transaction-list"></ul>
-        </div>
+<!-- Transaction History -->
+<div class="history-section">
 
+  <!-- Header row with title and export button side by side -->
+  <div class="history-header">
+    <h3>Transaction History</h3>
+    <button id="export-btn">📤 Export CSV</button>
+  </div>
+
+  <ul id="transaction-list"></ul>
+</div>
+<!-- SPENDING INSIGHTS SECTION -->
+<div class="insights-section">
+
+  <!-- Header -->
+  <div class="insights-header">
+    <h3>Spending Insights</h3>
+    <span id="insights-month-label"></span>
+  </div>
+
+  <!-- Insights will be dynamically injected here by JS -->
+  <div id="insights-container">
+    <p class="no-insights">Add transactions to see insights</p>
+  </div>
+
+</div>
         <div class="chart-session">
             <h3>Spending Overview</h3>
             <canvas id="myChart"></canvas>

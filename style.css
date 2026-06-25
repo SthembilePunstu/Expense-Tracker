@@ -1,4 +1,5 @@
 /* ── Variables & Reset ── */
+/* ── Dark mode (default) ── */
 :root {
   --bg: #0f0f1a;
   --card: #1a1a2e;
@@ -8,6 +9,17 @@
   --text: #e0e0e0;
   --text-muted: #888;
   --radius: 12px;
+}
+
+/* ── Light mode — applied when <body> has class 'light' ── */
+body.light {
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --accent: #6c63ff;
+  --income: #00a876;
+  --expense: #e05555;
+  --text: #1a1a2e;
+  --text-muted: #666;
 }
 
 * {
@@ -444,4 +456,359 @@ h1 {
 /* Fix the calendar icon colour on dark backgrounds in Chrome */
 ::-webkit-calendar-picker-indicator {
   filter: invert(1);              /* inverts black icon to white */
+}
+/* ════════════════════════════════════════
+   SAVINGS GOAL
+════════════════════════════════════════ */
+
+.savings-section {
+  background: var(--card);       /* dark card */
+  border-radius: var(--radius);  /* rounded corners */
+  padding: 1.5rem;               /* spacing inside */
+}
+
+.savings-section h3 {
+  color: var(--text-muted);      /* grey label */
+  font-size: 0.85rem;            /* small */
+  text-transform: uppercase;     /* caps */
+  letter-spacing: 1px;           /* spaced */
+  margin-bottom: 1rem;           /* space below */
+}
+
+/* Groups inputs and button together */
+.savings-input-group {
+  display: flex;                 /* side by side */
+  flex-direction: column;        /* stack on mobile */
+  gap: 0.6rem;                   /* gap between items */
+  margin-bottom: 0.8rem;         /* space below group */
+}
+
+.savings-input-group input {
+  background: var(--bg);         /* dark background */
+  border: 1px solid #2a2a3e;     /* subtle border */
+  border-radius: 8px;            /* rounded */
+  padding: 0.75rem 1rem;         /* inner spacing */
+  color: var(--text);            /* light text */
+  font-size: 0.95rem;            /* normal size */
+  outline: none;                 /* no default outline */
+  transition: border 0.2s;       /* smooth border change */
+}
+
+.savings-input-group input:focus {
+  border-color: var(--accent);   /* purple when focused */
+}
+
+.savings-input-group button {
+  background: var(--accent);     /* purple */
+  color: white;                  /* white text */
+  border: none;                  /* no border */
+  border-radius: 8px;            /* rounded */
+  padding: 0.75rem;              /* inner spacing */
+  font-weight: 600;              /* bold */
+  cursor: pointer;               /* pointer on hover */
+  transition: opacity 0.2s;      /* fade on hover */
+}
+
+.savings-input-group button:hover {
+  opacity: 0.85;                 /* slightly faded */
+}
+
+/* Header row showing goal name and target */
+.goal-header {
+  display: flex;                       /* side by side */
+  justify-content: space-between;      /* push apart */
+  align-items: center;                 /* vertically centered */
+  margin-bottom: 0.8rem;               /* space below */
+}
+
+#goal-title {
+  font-weight: 600;                    /* bold goal name */
+  color: var(--text);                  /* light text */
+}
+
+#goal-target-label {
+  color: var(--accent);                /* purple target amount */
+  font-weight: 600;                    /* bold */
+}
+
+/* Clear goal button — subtle and small */
+.clear-btn {
+  background: none;                    /* no background */
+  border: 1px solid #2a2a3e;          /* subtle border */
+  color: var(--text-muted);           /* grey text */
+  border-radius: 8px;                  /* rounded */
+  padding: 0.5rem 1rem;               /* small padding */
+  font-size: 0.8rem;                  /* small text */
+  cursor: pointer;                     /* pointer */
+  margin-top: 0.5rem;                 /* space above */
+  width: 100%;                        /* full width */
+  transition: all 0.2s;               /* smooth hover */
+}
+
+.clear-btn:hover {
+  border-color: var(--expense);        /* red border on hover */
+  color: var(--expense);              /* red text on hover */
+}
+
+/* ════════════════════════════════════════
+   MONTHLY VIEW
+════════════════════════════════════════ */
+
+.monthly-section {
+  background: var(--card);       /* dark card */
+  border-radius: var(--radius);  /* rounded */
+  padding: 1.5rem;               /* inner spacing */
+}
+
+/* Row with prev arrow, month name, next arrow */
+.month-nav {
+  display: flex;                       /* side by side */
+  justify-content: space-between;      /* push arrows to edges */
+  align-items: center;                 /* vertically centered */
+  margin-bottom: 1.2rem;              /* space below */
+}
+
+/* The month name in the middle e.g. "June 2026" */
+#current-month-label {
+  font-weight: 600;                    /* bold */
+  font-size: 1rem;                     /* normal size */
+  color: var(--text);                  /* light text */
+}
+
+/* Left and right arrow buttons */
+.month-nav button {
+  background: var(--bg);              /* dark background */
+  border: 1px solid #2a2a3e;          /* subtle border */
+  color: var(--text);                 /* light text */
+  border-radius: 8px;                 /* rounded */
+  padding: 0.4rem 0.9rem;            /* inner spacing */
+  cursor: pointer;                    /* pointer on hover */
+  font-size: 1rem;                    /* normal size */
+  transition: border-color 0.2s;      /* smooth hover */
+}
+
+.month-nav button:hover {
+  border-color: var(--accent);        /* purple on hover */
+}
+
+/* Three stat cards side by side */
+.monthly-stats {
+  display: flex;                      /* side by side */
+  gap: 0.8rem;                        /* gap between cards */
+}
+
+/* Individual stat card */
+.monthly-stat-card {
+  flex: 1;                            /* equal width */
+  background: var(--bg);             /* darker background */
+  border-radius: 8px;                /* rounded */
+  padding: 0.8rem;                   /* inner spacing */
+  text-align: center;                /* centered text */
+}
+
+.monthly-stat-card p {
+  color: var(--text-muted);          /* grey label */
+  font-size: 0.72rem;                /* very small */
+  text-transform: uppercase;         /* caps */
+  letter-spacing: 0.5px;            /* slightly spaced */
+  margin-bottom: 0.3rem;            /* space below */
+}
+
+/* Month income number */
+#month-income {
+  color: var(--income);              /* green */
+  font-size: 1rem;                   /* normal */
+  font-weight: 600;                  /* bold */
+}
+
+/* Month expense number */
+#month-expense {
+  color: var(--expense);             /* red */
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Month balance — colour set by JS */
+#month-balance {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);                /* default light */
+}
+/* ════════════════════════════════════════
+   EXPORT BUTTON
+════════════════════════════════════════ */
+
+/* Row that holds title and export button side by side */
+.history-header {
+  display: flex;                      /* side by side */
+  justify-content: space-between;     /* push apart */
+  align-items: center;                /* vertically centered */
+  margin-bottom: 1rem;                /* space below */
+}
+
+.history-header h3 {
+  color: var(--text-muted);           /* grey label */
+  font-size: 0.85rem;                 /* small */
+  text-transform: uppercase;          /* caps */
+  letter-spacing: 1px;               /* spaced */
+  margin-bottom: 0;                   /* override default margin */
+}
+
+/* Export button */
+#export-btn {
+  background: none;                   /* transparent background */
+  border: 1px solid var(--accent);    /* purple border */
+  color: var(--accent);               /* purple text */
+  border-radius: 8px;                 /* rounded */
+  padding: 0.4rem 0.9rem;            /* inner spacing */
+  font-size: 0.8rem;                  /* small text */
+  cursor: pointer;                    /* pointer on hover */
+  transition: all 0.2s;               /* smooth hover */
+  font-weight: 600;                   /* bold */
+}
+
+#export-btn:hover {
+  background: var(--accent);          /* purple fill on hover */
+  color: white;                       /* white text on hover */
+}
+
+/* ════════════════════════════════════════
+   SPENDING INSIGHTS
+════════════════════════════════════════ */
+
+.insights-section {
+  background: var(--card);       /* dark card */
+  border-radius: var(--radius);  /* rounded corners */
+  padding: 1.5rem;               /* inner spacing */
+}
+
+/* Header row with title and month label */
+.insights-header {
+  display: flex;                      /* side by side */
+  justify-content: space-between;     /* push apart */
+  align-items: center;                /* vertically centered */
+  margin-bottom: 1rem;                /* space below */
+}
+
+.insights-header h3 {
+  color: var(--text-muted);           /* grey */
+  font-size: 0.85rem;                 /* small */
+  text-transform: uppercase;          /* caps */
+  letter-spacing: 1px;               /* spaced */
+}
+
+/* Small month label on the right e.g. "June 2026" */
+#insights-month-label {
+  font-size: 0.78rem;                 /* very small */
+  color: var(--accent);               /* purple */
+  font-weight: 600;                   /* bold */
+}
+
+/* Container holding all insight cards */
+#insights-container {
+  display: flex;                      /* side by side on desktop */
+  flex-direction: column;             /* stack on mobile */
+  gap: 0.7rem;                        /* gap between cards */
+}
+
+/* Default message when no transactions exist */
+.no-insights {
+  color: var(--text-muted);           /* grey */
+  font-size: 0.85rem;                 /* small */
+  text-align: center;                 /* centered */
+  padding: 1rem 0;                    /* vertical spacing */
+}
+
+/* Individual insight card */
+.insight-card {
+  display: flex;                      /* icon and text side by side */
+  align-items: flex-start;            /* align to top */
+  gap: 0.8rem;                        /* gap between icon and text */
+  background: var(--bg);             /* darker background */
+  border-radius: 8px;                /* rounded */
+  padding: 0.9rem 1rem;              /* inner spacing */
+  border-left: 3px solid transparent; /* coloured left border */
+  transition: transform 0.1s;         /* subtle hover */
+}
+
+.insight-card:hover {
+  transform: translateX(3px);         /* slide right on hover */
+}
+
+/* Emoji icon on the left */
+.insight-icon {
+  font-size: 1.2rem;                  /* bigger emoji */
+  flex-shrink: 0;                     /* never shrink */
+}
+
+/* Text content on the right */
+.insight-content {
+  display: flex;                      /* stack title and description */
+  flex-direction: column;             /* vertical */
+  gap: 0.2rem;                        /* tiny gap */
+}
+
+.insight-title {
+  font-size: 0.88rem;                 /* small */
+  font-weight: 600;                   /* bold */
+  color: var(--text);                 /* light */
+}
+
+.insight-description {
+  font-size: 0.78rem;                 /* very small */
+  color: var(--text-muted);           /* grey */
+  line-height: 1.4;                   /* comfortable reading */
+}
+
+/* Colour variants for different insight types */
+.insight-card.success {
+  border-left-color: var(--income);   /* green */
+}
+
+.insight-card.warning {
+  border-left-color: #f5a623;         /* yellow */
+}
+
+.insight-card.danger {
+  border-left-color: var(--expense);  /* red */
+}
+
+.insight-card.info {
+  border-left-color: var(--accent);   /* purple */
+}
+
+/* ════════════════════════════════════════
+   HEADER ROW & THEME TOGGLE
+════════════════════════════════════════ */
+
+/* Row holding title and toggle button */
+.header-row {
+  display: flex;                      /* side by side */
+  justify-content: space-between;     /* push apart */
+  align-items: center;                /* vertically centered */
+}
+
+/* Theme toggle button */
+#theme-btn {
+  background: var(--card);            /* card background */
+  border: 1px solid #2a2a3e;          /* subtle border */
+  border-radius: 8px;                 /* rounded */
+  padding: 0.4rem 0.7rem;            /* inner spacing */
+  font-size: 1.1rem;                  /* bigger emoji */
+  cursor: pointer;                    /* pointer on hover */
+  transition: all 0.2s;               /* smooth hover */
+  line-height: 1;                     /* fix vertical alignment */
+}
+
+#theme-btn:hover {
+  border-color: var(--accent);        /* purple border on hover */
+  transform: rotate(20deg);           /* fun little rotation */
+}
+
+/* Smooth transition for ALL elements when theme changes */
+/* This makes the colour switch feel polished not jarring */
+*  {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease;
 }
