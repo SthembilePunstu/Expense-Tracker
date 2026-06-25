@@ -1,0 +1,13 @@
+
+# Supabase keys live here — never push to GitHub
+supabase.js
+
+# Node modules if you ever use npm again
+node_modules
+
+# Vite build output
+dist
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+
+  <body>
+    <div class="auth-container">
+
+      <div class="auth-logo">
+        <h1>Expense Tracker</h1>
+        <p>Smart budgeting for students</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="login-tab">Login</button>
+        <button class="auth-tab" id="signup-tab">Sign Up</button>
+      </div>
+
+      <div class="auth-form" id="login-form">
+        <input type="email" id="login-email" placeholder="Email address" />
+        <input type="password" id="login-password" placeholder="Password" />
+        <button class="auth-btn" id="login-btn">Login</button>
+        <p class="auth-error" id="login-error"></p>
+      </div>
+
+      <div class="auth-form hidden" id="signup-form">
+        <input type="email" id="signup-email" placeholder="Email address" />
+        <input type="password" id="signup-password" placeholder="Password (min 6 characters)" />
+        <input type="password" id="signup-confirm" placeholder="Confirm password" />
+        <button class="auth-btn" id="signup-btn">Create Account</button>
+        <p class="auth-error" id="signup-error"></p>
+        <p class="auth-success" id="signup-success"></p>
+      </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>
